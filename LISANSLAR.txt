@@ -1,0 +1,4 @@
+Gökyüzü, taş, ahşap, kaya ve yaprak dokuları Poly Haven'dan (CC0): Greg Zaal, Jarod Guest, Sergej Majboroda, Amal Kumar, Dimitrios Savva, Rob Tuytel, Rico Cilliers, Charlotte Baglioni, Kless Gyzen. Üç boyutlu çizim: three.js (MIT). Besteler: Claude.
+
+three.js lisans metni: vendor/three/LICENSE
+Poly Haven lisansı: https://polyhaven.com/license

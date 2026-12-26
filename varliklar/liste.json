@@ -1,0 +1,60 @@
+{
+  "ahsap": {
+    "renk": "./varliklar/ahsap/wood_floor_deck_diff_2k.jpg",
+    "normal": "./varliklar/ahsap/wood_floor_deck_nor_gl_2k.jpg",
+    "puruz": "./varliklar/ahsap/wood_floor_deck_rough_2k.jpg"
+  },
+  "siva": {
+    "renk": "./varliklar/siva/plastered_wall_diff_1k.jpg",
+    "normal": "./varliklar/siva/plastered_wall_nor_gl_1k.jpg"
+  },
+  "kiremit": {
+    "renk": "./varliklar/kiremit/clay_roof_tiles_02_diff_1k.jpg",
+    "normal": "./varliklar/kiremit/clay_roof_tiles_02_nor_gl_1k.jpg"
+  },
+  "goklar": [
+    "./varliklar/gok/kloppenheim_06_puresky_4k.hdr",
+    "./varliklar/gok/evening_road_01_puresky_4k.hdr",
+    "./varliklar/gok/qwantani_sunrise_puresky_4k.hdr",
+    "./varliklar/gok/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+    "./varliklar/gok/overcast_soil_puresky_4k.hdr",
+    "./varliklar/gok/kloofendal_misty_morning_puresky_2k.hdr"
+  ],
+  "cakil": {
+    "renk": "./varliklar/ganges_river_pebbles/ganges_river_pebbles_diff_1k.jpg",
+    "normal": "./varliklar/ganges_river_pebbles/ganges_river_pebbles_nor_gl_1k.jpg"
+  },
+  "cimen": {
+    "renk": "./varliklar/leafy_grass/leafy_grass_diff_1k.jpg"
+  },
+  "tas": {
+    "renk": "./varliklar/medieval_blocks_05/medieval_blocks_05_diff_1k.jpg",
+    "normal": "./varliklar/medieval_blocks_05/medieval_blocks_05_nor_gl_1k.jpg"
+  },
+  "doseme": {
+    "renk": "./varliklar/cobblestone_floor_04/cobblestone_floor_04_diff_1k.jpg",
+    "normal": "./varliklar/cobblestone_floor_04/cobblestone_floor_04_nor_gl_1k.jpg"
+  },
+  "yaprak": [
+    {
+      "renk": "./varliklar/island_tree_01/island_tree_01_leaves_diff_1k.jpg",
+      "saydam": "./varliklar/island_tree_01/island_tree_01_leaves_alpha_1k.jpg"
+    },
+    {
+      "renk": "./varliklar/tree_small_02/tree_small_02_leaves_diff_1k.jpg",
+      "saydam": "./varliklar/tree_small_02/tree_small_02_leaves_alpha_1k.jpg"
+    }
+  ],
+  "dal": {
+    "renk": "./varliklar/fir_tree_01/fir_tree_01_twig_diff_1k.jpg",
+    "saydam": "./varliklar/fir_tree_01/fir_tree_01_twig_alpha_1k.jpg"
+  },
+  "kabuk": {
+    "renk": "./varliklar/fir_tree_01/fir_tree_01_bark_diff_1k.jpg"
+  },
+  "kaya": {
+    "renk": "./varliklar/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg",
+    "normal": "./varliklar/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg",
+    "sekil": "./varliklar/rock_moss_set_02/kaya_sade.json"
+  }
+}
