@@ -1,7 +1,7 @@
 // Radyonun sesi: yayın (besteler) küçük bir hoparlörden çıkıyormuş gibi süzülür; cızırtı, istasyon arama, düğme tıkırtısı.
 // Canlı ses bağlamında da çevrimdışı bağlamda da (sınama) çalışır; her tetikleyici isteğe bağlı bir zaman alır.
 // Yayın radyo kapalıyken de sürer: açınca parça baştan değil, o an neresindeyse oradan duyulur. Tek saat ses bağlamının saatidir;
-// hangi parçanın neresinde olunduğu ondan hesaplanır, çalan dosya ona uydurulur (kayarsa düzeltilir).
+// hangi parçanın neresinde olunduğu ondan hesaplanır; çalan dosya kayarsa saat ona uydurulur (dosya sarılmaz).
 
 import { oynatici } from './seskilit.js';
 
@@ -58,12 +58,12 @@ export function radyoSesiKur(ctx, cikis) {
   function yer(an) { const p = parcalar(); if (t0 === null) return { i: ist, sn: 0 }; const k = konum(an), i = p.findIndex((x) => k < x.son); return i < 0 ? { i: 0, sn: k - uzunluk() } : { i, sn: k - p[i].bas }; }
   const yaklas = (p, v, an, tau) => { p.cancelScheduledValues(an); p.setTargetAtTime(v, an, tau); };
 
-  function kanalAc(i, sn) { const k = yayin.ac(i, Math.max(0, sn)), g = kazanc(0); k.dugum.connect(g); g.connect(giris); return { i, k, g, acildi: false, duzelt: 0 }; }
+  function kanalAc(i, sn) { const k = yayin.ac(i, Math.max(0, sn)), g = kazanc(0); k.dugum.connect(g); g.connect(giris); return { i, k, g, acildi: false }; }
   // ses kısılır, tıkırtı olmasın diye dosya az sonra bırakılır
   const biten = [];
   function sustur(an, tau = 0.02) { for (const s of [ses, siradaki]) if (s) { s.g.gain.cancelScheduledValues(an); s.g.gain.setTargetAtTime(0, an, tau); biten.push({ s, an: an + tau * 8 }); } ses = siradaki = null; }
   function supur(an, hepsi = false) { for (let i = biten.length - 1; i >= 0; i--) if (hepsi || biten[i].an <= an) { const { s } = biten.splice(i, 1)[0]; s.k.kapat(); s.g.disconnect(); } }
-  // Her karede çağrılır: çalması gereken parçayı açar, gelince cızırtıyı indirir, sıradakini önceden hazırlar, kaymayı düzeltir.
+  // Her karede çağrılır: çalması gereken parçayı açar, gelince cızırtıyı indirir, sıradakini önceden hazırlar, saati çalan dosyaya uydurur.
   function surdur(an) {
     supur(an); if (!acik || !yayin || !bekle) return;
     const olacak = yer(Math.max(an, bekle.an));
@@ -76,7 +76,9 @@ export function radyoSesiKur(ctx, cikis) {
     if (an < bekle.an) return;
     if (!ses.acildi) { ses.k.oynat(); if (!ses.k.hazir) return; }                                // dosya gelene kadar cızırtı sürer
     if (t0 === null) t0 = an - ses.k.konum();                                                   // yayın, radyo ilk açıldığında başlar: ilk parça baştan duyulur
-    if (Math.abs(ses.k.konum() - yer(an).sn) > 0.35 && an > ses.duzelt) { ses.k.sar(yer(an).sn); ses.duzelt = an + 2; if (!ses.acildi) return; }
+    // Dosya takılır ya da saati ayrılırsa (telefonda olur) parça SARILMAZ, yayının saati ona uyar: sarmak duyulan bir atlamaydı, sarma da gecikince
+    // iki saniyede bir yineleniyordu. Biten ya da bekleyen dosyaya uyulmaz, yoksa saat parçanın sonunda takılır (sinama/radyo-kayma-sina.mjs).
+    if (ses.k.hazir) { const fark = ses.k.konum() - yer(an).sn; if (Math.abs(fark) > 0.35) t0 -= fark; }
     if (!ses.acildi) { ses.acildi = true; ses.g.gain.setTargetAtTime(1, an, bekle.tau); if (!bekle.indi) yaklas(ciz.gain, TABAN, an, bekle.tau); bekle.indi = true; }
     const p = parcalar(), kalan = p[ses.i].son - p[ses.i].bas - yer(an).sn; if (kalan < 6 && !siradaki) siradaki = kanalAc((ses.i + 1) % p.length, 0);
   }
