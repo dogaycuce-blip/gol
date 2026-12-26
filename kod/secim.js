@@ -2,6 +2,7 @@
 // sonra yükleme çizgisi onun üstünde yürür, perde kalkınca aynı bakışta oyun başlar.
 // three.js kullanmaz: büyük modüller inerken ekran hazır olsun.
 import { MEVSIM, SAAT, HAVA, VARSAYILAN } from './kosul.js';
+import { onYukle } from './onyukle.js';
 import { SECENEK, secileniOku, secileniYaz } from './kademe.js';
 
 const AD = {
@@ -51,7 +52,7 @@ export const secim = !secimVar ? Promise.resolve(null) : new Promise((coz) => {
   perde.classList.add('secimde');
   arka.innerHTML = resimCiz();
   form.querySelector('.satirlar').innerHTML = SATIRLAR.map(([ad, baslik, liste]) => `<fieldset class="s-${ad}"><legend>${baslik}</legend><div class="secenekler">${liste.map((v) => `<label><input type="radio" name="${ad}" value="${v}"${secili[ad] === v ? ' checked' : ''}><span>${AD[v]}</span></label>`).join('')}</div></fieldset>`).join('');
-  boya(arka, k);
+  boya(arka, k); setTimeout(onYukle, 800);      // önce ekranın kendi görüntüsü insin
   form.addEventListener('change', (e) => { if (e.target.name === 'goruntu') { secileniYaz(depo(), e.target.value); return; } k[e.target.name] = e.target.value; boya(arka, k); });
   const gir = form.querySelector('button');
   if (window.top === window) gir.focus({ preventScroll: true });      // sitedeki çerçevede tarayıcı izinsiz odağı reddeder
